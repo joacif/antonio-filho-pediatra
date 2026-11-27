@@ -2,7 +2,7 @@
 
 - O build estático gerou a página principal e a política de privacidade. Astro Check passou sem erros, avisos ou sugestões.
 - No Chromium, a página abriu sem rolagem lateral em 320, 360, 390, 768, 1366, 1440 e 1920 px. O botão principal ficou na primeira tela de 360 × 740 px.
-- O cabeçalho, o monograma e as fontes locais permanecem na prévia. O retrato do Dia do Médico mede 487 × 537 px e seu enquadramento mantém o rosto e o agendamento visíveis na primeira tela.
+- O cabeçalho, o monograma e as fontes locais permanecem na prévia. O retrato de abertura mede 750 × 1038 px e seu enquadramento mantém o rosto e o agendamento visíveis na primeira tela.
 - O Playwright verificou o menu e o retorno de foco, a seleção de fases pelo teclado, as mensagens de agendamento, o FAQ, o Google, a barra móvel e a política de privacidade.
 - A rotação de fases e do Instagram foi testada com avanço do relógio. As escolhas manuais, os controles de pausa, a estrela da avaliação e o desenho da linha do tempo durante a rolagem foram verificados. As duas artes e links do Instagram continuam disponíveis sem JavaScript.
 - O axe não apontou violações automáticas WCAG 2.0 e 2.1 A/AA na home e na política de privacidade em 390 px.

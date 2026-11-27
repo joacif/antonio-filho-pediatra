@@ -8,22 +8,7 @@ import { arquivos, maps, nota, site, sitePath } from '../config/site';
 import { WA_MSGS } from '../config/whatsapp';
 import '../styles/editorial.css';
 
-const portrait = arquivos('/img/dr-antonio-editorial.webp')
-  ? '/img/dr-antonio-editorial.webp'
-  : '/img/dr-antonio-editorial-original.webp';
-const studioPortrait = '/img/antonio-filho-retrato-studio.webp';
-const hdPortrait = '/img/antonio-filho-retrato-hd.webp';
-const mobilePortrait = '/img/antonio-filho-retrato-hd-820.webp';
-const nativePortrait = '/img/antonio-filho-retrato-camisa.webp';
-const suppliedPortrait = '/img/antonio-filho-retrato-dia-medico.webp';
-const hasSuppliedPortrait = arquivos(suppliedPortrait);
-const hasNativePortrait = hasSuppliedPortrait || arquivos(nativePortrait);
-const hasHdPortrait = arquivos(hdPortrait);
-const editorialPortrait = hasSuppliedPortrait ? suppliedPortrait : hasNativePortrait ? nativePortrait : hasHdPortrait ? hdPortrait : arquivos(studioPortrait) ? studioPortrait : '/img/antonio-filho-retrato-instagram.webp';
-const hasEditorialPortrait = arquivos(editorialPortrait);
-const hasStudioPortrait = !hasNativePortrait && (hasHdPortrait || editorialPortrait === studioPortrait);
-const portraitSize = hasSuppliedPortrait ? [487, 537] : hasNativePortrait ? [596, 522] : hasHdPortrait ? [1312, 1002] : hasStudioPortrait ? [820, 626] : hasEditorialPortrait ? [790, 640] : [894, 894];
-const portraitSources = !hasNativePortrait && hasHdPortrait && arquivos(mobilePortrait) ? sitePath(mobilePortrait) + ' 820w, ' + sitePath(hdPortrait) + ' 1312w' : undefined;
+const portrait = '/img/antonio-filho-retrato-abertura.webp';
 const logo = '/img/antonio-filho-marca.webp';
 const hasLogo = arquivos(logo);
 const emblem = '/img/antonio-filho-simbolo.webp';
@@ -84,24 +69,22 @@ const physician = {
 
 <main id="principal">
   <div class="editorial-flow">
-  <section class:list={['hero', { 'studio-photo': hasStudioPortrait, 'native-photo': hasNativePortrait, 'attachment-photo': hasSuppliedPortrait }]} aria-labelledby="nome" data-scene data-orbit>
+  <section class="hero hero-overlap" aria-labelledby="nome" data-scene data-orbit>
     <div class="hero-plane" aria-hidden="true"></div>
     <div class="hero-light" aria-hidden="true">
       {hasEmblem && <img src={sitePath(emblem)} alt="" class="hero-emblem"/>}
     </div>
     <div class="hero-portrait">
       <img
-        src={sitePath(hasEditorialPortrait ? editorialPortrait : portrait)}
-        srcset={portraitSources}
-        sizes={portraitSources ? '(min-width: 800px) min(63vw, 1120px), 100vw' : undefined}
-        width={portraitSize[0]} height={portraitSize[1]}
+        src={sitePath(portrait)}
+        width="750" height="1038"
         alt="Dr. Antônio Filho, pediatra em Garanhuns" fetchpriority="high" decoding="async"
       />
     </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="specialty"><span>Pediatria</span><span>Garanhuns, PE</span></p>
-        <h1 id="nome">Dr. Antônio<br/>Filho</h1>
+        <h1 id="nome">Dr. Antônio Filho</h1>
         <p class="hero-lead">Acompanhamento pediátrico do nascimento à adolescência.</p>
         <WhatsApp origin="hero" class="button hero-booking">
           <span class="hero-booking-text">Agendar pelo WhatsApp</span>

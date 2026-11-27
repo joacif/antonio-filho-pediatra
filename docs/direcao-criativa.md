@@ -1,6 +1,6 @@
 # Retrato editorial e identidade visual
 
-A abertura aproxima o rosto, o nome e o atendimento. A arte do Dia do Médico enviada para a proposta fornece o retrato, tratado com recorte manual e nitidez leve. O olhar do médico segue em direção ao nome. Uma máscara gradual integra a camisa e a borda inferior à luz quente da página. O enquadramento mantém rosto, especialidade e agendamento legíveis no celular.
+A abertura integra fotografia e tipografia. O título cruza a região do ombro e do paletó, deixando o rosto livre. A base do retrato se dissolve no fundo quente e o botão de WhatsApp segue na primeira tela do celular.
 
 O cabeçalho e o painel de atendimento compartilham o creme `#FBF3E4`. O monograma aparece no topo e a assinatura completa no rodapé. A abertura e o atendimento compartilham o mesmo fundo quente, com a luz e a textura atravessando a passagem entre os dois. [Publicação com a identidade visual](https://www.instagram.com/p/DUWlTixElbT/?img_index=1)
 

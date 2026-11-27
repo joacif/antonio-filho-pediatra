@@ -31,7 +31,7 @@ async function verifyLayout(browser, width, height) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
   const portrait = page.locator(portraitSelector);
   assert.match(await portrait.getAttribute('alt'), /Dr\. Antônio Filho/);
-  assert(await portrait.evaluate(img => img.complete && img.naturalWidth === 487 && img.clientWidth <= img.naturalWidth && img.currentSrc.endsWith('/antonio-filho-retrato-dia-medico.webp')));
+  assert(await portrait.evaluate(img => img.complete && img.naturalWidth === 750 && img.clientWidth <= img.naturalWidth && img.currentSrc.endsWith('/antonio-filho-retrato-abertura.webp')));
   const cta = page.locator('[data-origin="hero"]');
   const bounds = await cta.boundingBox();
   assert(bounds, 'O botão de agendamento precisa estar visível');
@@ -61,7 +61,7 @@ async function verifyImage(locator, path, width, height) {
 }
 
 async function verifyIdentity(page) {
-  await verifyImage(page.locator(portraitSelector), 'antonio-filho-retrato-dia-medico.webp', 487, 537);
+  await verifyImage(page.locator(portraitSelector), 'antonio-filho-retrato-abertura.webp', 750, 1038);
   await verifyImage(page.locator('header .wordmark img'), 'antonio-filho-simbolo.webp', 91, 78);
   const headerColor = await page.locator('header').evaluate(header => getComputedStyle(header).backgroundColor);
   assert.equal(headerColor, 'rgb(251, 243, 228)');

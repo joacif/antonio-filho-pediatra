@@ -86,29 +86,21 @@
 .hero-emblem { position: absolute; width: clamp(110px, 25vw, 350px); height: auto; left: 49%; bottom: -4%; opacity: .075; rotate: -13deg }
 .hero-portrait { z-index: 0 }
 .hero-portrait img { filter: none }
-.native-photo .hero-portrait img {
-  width: min(100%, calc(var(--portrait-stage) * 1.14));
-  mask-image: radial-gradient(ellipse 170% 155% at 50% -35%, #000 0 79%, #000e 86%, #0004 93%, transparent 100%),
-    linear-gradient(#000 0 87%, #000b 93%, transparent 100%);
-  mask-composite: intersect;
+.hero.hero-overlap { --portrait-stage: clamp(294px, 47svh, 398px) }
+.hero-overlap .hero-portrait {
+  justify-items: end;
+  align-items: start;
+  mask-image: linear-gradient(#000 0 67%, #000c 83%, transparent 100%);
 }
-.hero.attachment-photo { --portrait-stage: clamp(228px, 40svh, 360px) }
-.attachment-photo .hero-portrait img {
+.hero-overlap .hero-portrait img {
   width: auto;
-  height: var(--portrait-stage);
-  object-fit: contain;
-  mask-image: linear-gradient(#000 0 77%, #000d 84%, #0006 94%, transparent 100%);
+  height: calc(var(--portrait-stage) + 52px);
+  max-width: none;
+  margin-inline-end: clamp(0px, 6vw, 48px);
 }
-.studio-photo .hero-portrait img {
-  --portrait-sides: linear-gradient(to right, transparent 0, #000 15% 83%, transparent);
-  --portrait-foot: radial-gradient(ellipse 137% 112% at 52% -17%, #000 0 66%, #000b 79%, #0004 88%, transparent 100%);
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 49% 20%;
-  mask-image: var(--portrait-sides), var(--portrait-foot), linear-gradient(#000 0 74%, transparent 97%);
-  mask-composite: intersect;
-}
+.hero-overlap .hero-inner { margin-top: -91px }
+.hero-overlap .hero-copy { width: min(100%, 34rem) }
+.hero-overlap h1 { max-width: 9ch; text-shadow: 0 2px 15px #201810, 0 0 24px #20181070 }
 .hero-copy { position: relative; z-index: 1 }
 .hero .specialty { display: flex; flex-wrap: wrap; color: #ecf4db; font-size: .91rem; font-weight: 620; letter-spacing: .025em; gap: 5px; align-items: center }
 .specialty span { padding: .18em .62em .24em }
@@ -169,7 +161,6 @@
 }
 @media (max-width: 639px) {
   .hero .hero-booking { width: min(100%, 29rem) }
-  .hero.attachment-photo .hero-inner { margin-top: -30px }
 }
 
 .care {
@@ -403,6 +394,11 @@ footer .footer-note { border-color: #665447 }
   .reviews-layout { grid-template-columns: 1fr auto }
 }
 @media (min-width: 800px) {
+  .hero-overlap .hero-portrait { inset: 0 3% 0 auto; width: min(64vw, 760px); justify-items: start }
+  .hero-overlap .hero-portrait img { height: min(115%, 850px); margin: 0; transform: translateY(var(--portrait-y, 0px)) }
+  .hero-overlap .hero-inner { margin-top: 0; align-items: end; padding-block-end: clamp(20px, 3vh, 45px) }
+  .hero-overlap .hero-copy { width: min(100%, 940px) }
+  .hero.hero-overlap h1 { max-width: 11ch; font-size: clamp(4.6rem, 8.5vw, 8.4rem) }
   .hero-plane { inset: 0; transform: none }
   .hero-light::before { top: 2%; right: 5% }
   .hero-light::after { top: 3%; right: 5.5% }
@@ -411,40 +407,13 @@ footer .footer-note { border-color: #665447 }
     width: min(44vw, 520px);
     align-items: center;
   }
-  .native-photo .hero-portrait img { width: 100% }
-  .attachment-photo .hero-portrait { inset-inline-end: max(7vw, 45px); width: min(43vw, 460px) }
-  .attachment-photo .hero-portrait img { height: auto }
-  .studio-photo .hero-portrait {
-    inset: 0 max(3vw, 22px) 0 auto;
-    width: min(53vw, 780px);
-    align-items: center;
-  }
-  .studio-photo .hero-portrait img {
-    --portrait-sides: linear-gradient(to right, transparent 0, #000 29% 88%, transparent 100%);
-    height: auto;
-    max-height: 100%;
-    object-fit: contain;
-    object-position: center;
-  }
-  .timeline {
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 8px;
-    padding-left: 0;
-    gap: clamp(20px, 3.2vw, 55px);
-  }
-  .timeline::before, .timeline::after {
-    inset: 60px 0 auto;
-    height: 1px;
-    width: auto;
-    transform-origin: left;
-  }
-  .timeline::after { transform: scaleX(var(--timeline-progress, 1)) }
-  .timeline li { grid-template-columns: 1fr; gap: 31px; grid-template-rows: 46px auto }
-  .timeline li::before { top: 56px; left: 0 }
   .hero-copy { width: 50% }
   .hero h1 { font-size: clamp(4.9rem, 8.3vw, 9.55rem) }
   .contact-actions { padding: 21px clamp(20px, 4vw, 55px) 21px 22px }
+}
+@media (min-width: 1100px) {
+  .hero-overlap .hero-portrait { inset-inline-end: 7.5% }
+  .hero.hero-overlap h1 { max-width: none; white-space: nowrap }
 }
 @media (prefers-reduced-motion: reduce) {
   .growth-line, .review-action svg { transition: none }
