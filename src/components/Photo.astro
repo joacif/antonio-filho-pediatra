@@ -1,0 +1,21 @@
+---
+import { arquivos } from '../config/site';
+import Icon from './Icon.astro';
+const { path, label, alt = label, priority = false, width = 960, height = 1200 } = Astro.props;
+const source = path + '.webp';
+const available = arquivos(source);
+const variants = [480, 768, 1200, 1800].filter(width => arquivos(path + '-' + width + '.webp'));
+const avif = variants.filter(width => arquivos(path + '-' + width + '.avif'));
+const srcset = (sizes: number[], ext: string) => sizes.map(width => path + '-' + width + '.' + ext + ' ' + width + 'w').join(', ');
+---
+{available ? (
+  <picture class="photo">
+    {avif.length > 0 && <source type="image/avif" srcset={srcset(avif, 'avif')} sizes="(min-width: 900px) 600px, 90vw" />}
+    <img src={source} srcset={variants.length ? srcset(variants, 'webp') : undefined} sizes={variants.length ? '(min-width: 900px) 600px, 90vw' : undefined} alt={alt} width={width} height={height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} decoding="async" />
+  </picture>
+) : (
+  <div class="photo placeholder">
+    <Icon name="photo" size={24} />
+    <span>{label}</span>
+  </div>
+)}

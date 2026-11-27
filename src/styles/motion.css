@@ -1,0 +1,21 @@
+.js .hero:not(.scene-active) .hero-portrait {
+  animation: none;
+}
+
+html[data-motion="on"] .care[data-phase-rotating="true"] .phase-labels input:checked + span::before {
+  z-index: 1;
+  inset-block-end: -1px;
+  height: 3px;
+}
+
+html[data-motion="on"] .care[data-phase-rotating="true"] .phase-labels input:checked + span::after {
+  opacity: .3;
+}
+
+[data-motion="off"]::before,
+[data-motion="off"]::after,
+[data-motion="off"] *::before,
+[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}

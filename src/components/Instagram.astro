@@ -1,0 +1,168 @@
+---
+import Icon from './Icon.astro';
+import { site, sitePath } from '../config/site';
+import '../styles/instagram.css';
+
+const coverWidth = 810;
+const posts = [
+  {
+    topic: 'Saúde infantil',
+    title: 'Diagnóstico precoce no câncer infantil',
+    summary: 'Uma publicação sobre o papel do pediatra na identificação de sinais que precisam de avaliação.',
+    url: 'https://www.instagram.com/p/DUWlTixElbT/?img_index=1',
+    cover: '/img/instagram-diagnostico-precoce.webp',
+    description: 'Capa original com o Dr. Antônio Filho no Dia Mundial do Câncer.',
+    height: 1080,
+  },
+  {
+    topic: 'Primeiros meses',
+    title: 'Nunca dê a mamadeira com o bebê deitado',
+    summary: 'O Dr. Antônio orienta as famílias sobre a posição do bebê na hora da mamadeira.',
+    url: 'https://www.instagram.com/p/DWPc3jsksAh/?img_index=1',
+    cover: '/img/instagram-cuidado-mamadeira.webp',
+    description: 'Recorte da capa original com o título da publicação.',
+    height: 484,
+  },
+];
+---
+
+<section id="instagram" class="section instagram-editorial" aria-labelledby="instagram-title">
+  <div class="wrap instagram-layout">
+    <div class="instagram-heading">
+      <p class="instagram-source">Instagram</p>
+      <h2 id="instagram-title">Pediatria no dia a dia</h2>
+      <p class="instagram-lead">Orientações do Dr. Antônio para quem cuida de crianças e adolescentes.</p>
+      <a href={site.instagram} class="editorial-link instagram-profile" target="_blank" rel="noopener noreferrer">
+        @antoniofilhopediatra <Icon name="right" size={16}/>
+      </a>
+    </div>
+
+    <div class="instagram-deck" data-instagram-carousel role="group" aria-label="Publicações em destaque">
+      <div class="instagram-stage" id="instagram-posts">
+        {posts.map(({ topic, title, summary, url, cover, description, height }) => (
+          <article class:list={['instagram-article', { 'instagram-article-wide': height < coverWidth }]} data-instagram-slide>
+            <div class="instagram-cover">
+              <img src={sitePath(cover)} width={coverWidth} height={height} loading="lazy" decoding="async" alt={description}/>
+            </div>
+            <div class="instagram-article-copy">
+              <p class="instagram-topic">{topic}</p>
+              <h3>{title}</h3>
+              <p class="instagram-summary">{summary}</p>
+              <a href={url} class="editorial-link instagram-post-link" target="_blank" rel="noopener noreferrer">
+                Ver publicação no Instagram <Icon name="right" size={16}/>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="instagram-controls" data-instagram-controls hidden>
+        <div class="instagram-arrows">
+          <button type="button" class="instagram-arrow" aria-label="Publicação anterior" aria-controls="instagram-posts" data-instagram-prev>
+            <Icon name="left" size={19}/>
+          </button>
+          <span class="instagram-count" data-instagram-count aria-hidden="true"></span>
+          <button type="button" class="instagram-arrow" aria-label="Próxima publicação" aria-controls="instagram-posts" data-instagram-next>
+            <Icon name="right" size={19}/>
+          </button>
+        </div>
+        <button type="button" class="instagram-rotation" aria-controls="instagram-posts" data-instagram-rotation>
+          <span data-instagram-indicator aria-hidden="true"></span>
+          <span data-instagram-label>Pausar rotação</span>
+        </button>
+        <span class="sr-only" role="status" data-instagram-status></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const deck = document.querySelector<HTMLElement>('[data-instagram-carousel]');
+  if (deck) {
+    const slides = [...deck.querySelectorAll<HTMLElement>('[data-instagram-slide]')];
+    const controls = deck.querySelector<HTMLElement>('[data-instagram-controls]');
+    const previous = deck.querySelector<HTMLButtonElement>('[data-instagram-prev]');
+    const next = deck.querySelector<HTMLButtonElement>('[data-instagram-next]');
+    const rotation = deck.querySelector<HTMLButtonElement>('[data-instagram-rotation]');
+    const indicator = deck.querySelector<HTMLElement>('[data-instagram-indicator]');
+    const label = deck.querySelector<HTMLElement>('[data-instagram-label]');
+    const count = deck.querySelector<HTMLElement>('[data-instagram-count]');
+    const status = deck.querySelector<HTMLElement>('[data-instagram-status]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverCapable = matchMedia('(hover: hover)');
+
+    if (slides.length > 1 && controls && previous && next && rotation && indicator && label && count && status) {
+      const rotationDelay = 7500;
+      let current = 0;
+      let timer: number | undefined;
+      let inView = false;
+      let paused = false;
+
+      function show(index: number, announce = false) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, position) => {
+          slide.inert = position !== current;
+          slide.toggleAttribute('data-active', position === current);
+        });
+        count!.textContent = `${current + 1} de ${slides.length}`;
+        if (announce) status!.textContent = `Publicação ${count!.textContent}. ${slides[current].querySelector('h3')?.textContent}`;
+      }
+
+      function motionAllowed() {
+        return !reducedMotion.matches && document.documentElement.dataset.motion !== 'off';
+      }
+
+      function updateRotation() {
+        clearTimeout(timer);
+        rotation!.hidden = !motionAllowed() || !('IntersectionObserver' in window);
+        label!.textContent = paused ? 'Retomar rotação' : 'Pausar rotação';
+        indicator!.classList.toggle('is-paused', paused);
+
+        const interacting = deck!.matches(':focus-within') || (hoverCapable.matches && deck!.matches(':hover'));
+        if (!rotation!.hidden && !paused && inView && !document.hidden && !interacting) {
+          timer = window.setTimeout(() => {
+            show(current + 1);
+            updateRotation();
+          }, rotationDelay);
+        }
+      }
+
+      function select(index: number) {
+        paused = true;
+        show(index, true);
+        updateRotation();
+      }
+
+      previous.addEventListener('click', () => select(current - 1));
+      next.addEventListener('click', () => select(current + 1));
+      rotation.addEventListener('click', () => {
+        paused = !paused;
+        updateRotation();
+      });
+
+      deck.addEventListener('pointerenter', updateRotation);
+      deck.addEventListener('pointerleave', updateRotation);
+      deck.addEventListener('focusin', updateRotation);
+      deck.addEventListener('focusout', () => queueMicrotask(updateRotation));
+      reducedMotion.addEventListener('change', updateRotation);
+      document.addEventListener('visibilitychange', updateRotation);
+      new MutationObserver(updateRotation).observe(document.documentElement, { attributes: true, attributeFilter: ['data-motion'] });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(([entry]) => {
+          inView = entry.isIntersecting && entry.intersectionRatio >= .25;
+          if (inView) {
+            for (const cover of deck.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) cover.loading = 'eager';
+          }
+          updateRotation();
+        }, { threshold: .25 });
+        observer.observe(deck);
+      }
+
+      deck.setAttribute('data-ready', '');
+      show(current);
+      controls.hidden = false;
+      updateRotation();
+    }
+  }
+</script>

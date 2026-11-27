@@ -1,0 +1,8 @@
+---
+import { waLink } from '../config/whatsapp';
+import Icon from './Icon.astro';
+const { message, origin, class: style = 'button', symbol = true, label } = Astro.props;
+---
+<a class={style} href={waLink(message)} data-event="click_whatsapp" data-origin={origin} aria-label={label}>
+  {symbol && <Icon name="wa" size={22} />}<slot />
+</a>

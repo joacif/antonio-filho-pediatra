@@ -1,0 +1,43 @@
+---
+import { faq } from '../config/content';
+import { site } from '../config/site';
+import WhatsApp from './WhatsApp.astro';
+import '../styles/questions.css';
+---
+
+<section class="section questions" id="duvidas" aria-labelledby="questions-heading">
+  <div class="wrap">
+    <div class="questions-heading">
+      <h2 id="questions-heading">Antes da consulta</h2>
+      <p>Agendamento, convênios e informações para organizar a visita.</p>
+    </div>
+    <div class="faq questions-accordion">
+      {faq.map(({ question, answer, contact }) => (
+        <details name="perguntas">
+          <summary>
+            <span>{question}</span>
+            <span class="question-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="question-note">
+            <h3 aria-hidden="true">{question}</h3>
+            {contact === 'agendamento' ? (
+              <>
+                <p>Agende pelo WhatsApp ou ligue para <a href={site.telefoneLink}>{site.telefone}</a>.</p>
+                <WhatsApp origin="faq" class="question-action">Agendar pelo WhatsApp</WhatsApp>
+              </>
+            ) : (
+              <>
+                <p>{answer}</p>
+                {contact === 'equipe' && <WhatsApp origin="faq" class="question-action">Falar com a equipe</WhatsApp>}
+              </>
+            )}
+          </div>
+        </details>
+      ))}
+      <div class="question-empty">
+        <span class="question-illustration" aria-hidden="true"><i></i><i></i></span>
+        <p>Selecione uma pergunta para ler a resposta.</p>
+      </div>
+    </div>
+  </div>
+</section>

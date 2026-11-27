@@ -1,0 +1,19 @@
+---
+import { site, sitePath } from '../config/site';
+import '../styles/site.css';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><title>Privacidade | Dr. Antônio Filho</title></head>
+<body><div class="preview">Prévia de proposta. Este não é o site oficial.</div>
+<main class="wrap privacy">
+  <h1>Política de privacidade</h1>
+  <p>Esta prévia apresenta informações sobre o consultório de {site.nome}. A página não tem formulário de agendamento nem ferramentas de publicidade ou análise de audiência.</p>
+  <h2>Agendamento e serviços externos</h2>
+  <p>Os links de agendamento abrem o WhatsApp com uma mensagem inicial, que você pode revisar antes de enviar. WhatsApp, Google Maps e Instagram têm suas próprias políticas de privacidade.</p>
+  <h2>Preferência de movimento</h2>
+  <p>O navegador guarda a preferência de animação durante a sessão. A preferência fica no seu dispositivo.</p>
+  <h2>Contato</h2>
+  <p>Para dúvidas sobre privacidade e sobre o uso de dados no atendimento, fale com a equipe pelo telefone <a href={site.telefoneLink}>{site.telefone}</a>.</p>
+  <a class="button" href={sitePath('/')}>Voltar para a página inicial</a>
+</main></body></html>
