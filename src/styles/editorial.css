@@ -117,8 +117,60 @@
 .hero h1 { color: #fff8ea; text-shadow: 0 2px 25px #21171336 }
 .hero-lead { color: var(--studio-milk) }
 .hero-register { color: var(--studio-detail) }
-.hero .button { background: #eaf2d6; color: #233926; border-color: #eaf2d6 }
-.hero .button:hover { background: #f5f9e9; border-color: #f5f9e9 }
+.hero .hero-booking {
+  position: relative;
+  isolation: isolate;
+  min-height: 64px;
+  padding-inline: 16px;
+  gap: 12px;
+  background: #d9eea4;
+  color: #192914;
+  border-color: #d9eea4;
+  border-radius: 7px;
+  box-shadow: 0 8px 26px #08090432;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: left;
+}
+.hero .hero-booking:hover { background: #edf8c8; border-color: #edf8c8 }
+.hero-booking > svg:first-child {
+  box-sizing: content-box;
+  width: 22px;
+  height: 22px;
+  padding: 9px;
+  color: #f3f9e8;
+  background: #254139;
+  border-radius: 50%;
+}
+.hero-booking > svg:last-child { margin-inline-start: 4px; transition: transform .24s var(--ease) }
+.hero-booking:is(:hover, :focus-visible) > svg:last-child { transform: translateX(3px) }
+.hero-booking-text { flex: 1 }
+.hero-booking::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid #e4f6b7;
+  border-radius: inherit;
+  opacity: 0;
+}
+[data-motion="on"] .hero.scene-active .hero-booking::after { animation: booking-accent 1.05s var(--ease) .65s both }
+[data-motion="on"] .hero.scene-active h1 { animation: editorial-entry 760ms var(--ease) both }
+[data-motion="on"] .hero.scene-active .hero-lead { animation: editorial-entry 740ms var(--ease) 100ms both }
+@keyframes booking-accent {
+  0%, 100% { opacity: 0; transform: scale(1) }
+  20% { opacity: .8 }
+  90% { opacity: 0; transform: scale(1.05, 1.22) }
+}
+@keyframes editorial-entry {
+  from { transform: translateY(12px) }
+  to { transform: none }
+}
+@media (max-width: 639px) {
+  .hero .hero-booking { width: min(100%, 29rem) }
+  .hero.attachment-photo .hero-inner { margin-top: -30px }
+}
 
 .care {
   overflow: hidden;
@@ -310,6 +362,11 @@ footer .footer-note { border-color: #665447 }
 .scene-active .book-illustration { animation: illustration-rise 860ms var(--ease) 80ms both }
 .scene-active .review-link { animation: illustration-rise 740ms var(--ease) both }
 .scene-active .contact-actions { animation: illustration-rise 740ms var(--ease) both }
+[data-motion="on"] .phase-changed .care-list li { animation: editorial-entry 440ms var(--ease) both }
+[data-motion="on"] .phase-changed .care-list li:nth-child(2) { animation-delay: 65ms }
+[data-motion="on"] .phase-changed .care-list li:nth-child(3) { animation-delay: 130ms }
+[data-motion="on"] .phase-changed .care-list li:nth-child(4) { animation-delay: 195ms }
+[data-motion="on"] .contact.scene-active address { animation: editorial-entry 700ms var(--ease) 110ms both }
 @keyframes illustration-rise {
   from { transform: translateY(14px); opacity: .58 }
   to { transform: none; opacity: 1 }
